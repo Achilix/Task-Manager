@@ -1,0 +1,105 @@
+<Window x:Class="TaskManager.Views.TaskFormWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Add Task"
+        Width="480"
+        SizeToContent="Height"
+        ResizeMode="NoResize"
+        ShowInTaskbar="False"
+        WindowStartupLocation="CenterOwner">
+    <Grid Margin="24">
+        <Border Style="{StaticResource CardBorder}" Padding="24">
+            <StackPanel>
+                <TextBlock x:Name="HeaderTitle"
+                           Text="Add Task"
+                           FontSize="20"
+                           FontWeight="Bold"
+                           Foreground="{StaticResource TextPrimaryBrush}" />
+                <TextBlock x:Name="HeaderSubtitle"
+                           Text="Enter task details below."
+                           Foreground="{StaticResource TextMutedBrush}"
+                           Margin="0,4,0,18" />
+
+                <Border x:Name="ErrorBanner"
+                        Visibility="Collapsed"
+                        Background="#FEF2F2"
+                        BorderBrush="#FECACA"
+                        BorderThickness="1"
+                        CornerRadius="6"
+                        Padding="12,9"
+                        Margin="0,0,0,14">
+                    <TextBlock x:Name="ErrorText"
+                               Foreground="#B91C1C"
+                               TextWrapping="Wrap"
+                               FontSize="12.5" />
+                </Border>
+
+                <TextBlock Text="Title *" Style="{StaticResource FieldLabel}" />
+                <TextBox x:Name="TitleTextBox"
+                         MaxLength="200"
+                         Margin="0,0,0,14" />
+
+                <TextBlock Text="Description" Style="{StaticResource FieldLabel}" />
+                <TextBox x:Name="DescriptionTextBox"
+                         Height="96"
+                         Padding="10,8"
+                         AcceptsReturn="True"
+                         TextWrapping="Wrap"
+                         VerticalContentAlignment="Top"
+                         VerticalScrollBarVisibility="Auto"
+                         Margin="0,0,0,14" />
+
+                <TextBlock Text="Due Date (Optional)" Style="{StaticResource FieldLabel}" />
+                <Grid Margin="0,0,0,14">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <DatePicker x:Name="DueDatePicker"
+                                Grid.Column="0"
+                                Height="36"
+                                VerticalContentAlignment="Center" />
+                    <Button Grid.Column="1"
+                            Content="Clear"
+                            Style="{StaticResource SecondaryButton}"
+                            Margin="8,0,0,0"
+                            Click="ClearDateButton_Click" />
+                </Grid>
+
+                <Grid Margin="0,0,0,22">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="12" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Grid.Column="0">
+                        <TextBlock Text="Priority" Style="{StaticResource FieldLabel}" />
+                        <ComboBox x:Name="PriorityComboBox"
+                                  DisplayMemberPath="Label"
+                                  SelectedValuePath="Value" />
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="2">
+                        <TextBlock Text="Status" Style="{StaticResource FieldLabel}" />
+                        <ComboBox x:Name="StatusComboBox"
+                                  DisplayMemberPath="Label"
+                                  SelectedValuePath="Value" />
+                    </StackPanel>
+                </Grid>
+
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                    <Button Content="Cancel"
+                            Style="{StaticResource SecondaryButton}"
+                            IsCancel="True"
+                            Margin="0,0,10,0" />
+                    <Button x:Name="SaveButton"
+                            Content="Save"
+                            Style="{StaticResource PrimaryButton}"
+                            IsDefault="True"
+                            Click="SaveButton_Click" />
+                </StackPanel>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>

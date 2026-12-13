@@ -1,0 +1,67 @@
+<Window x:Class="TaskManager.Views.RegisterWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Task Manager - Register"
+        Width="430"
+        SizeToContent="Height"
+        ResizeMode="NoResize"
+        ShowInTaskbar="False"
+        WindowStartupLocation="CenterOwner">
+    <Grid Margin="28">
+        <Border Style="{StaticResource CardBorder}" Padding="28">
+            <StackPanel>
+                <TextBlock Text="Create Account"
+                           FontSize="22"
+                           FontWeight="Bold"
+                           Foreground="{StaticResource TextPrimaryBrush}" />
+                <TextBlock Text="Choose a unique username and a password (at least 8 characters)."
+                           TextWrapping="Wrap"
+                           Foreground="{StaticResource TextMutedBrush}"
+                           Margin="0,4,0,20" />
+
+                <Border x:Name="ErrorBanner"
+                        Visibility="Collapsed"
+                        Background="#FEF2F2"
+                        BorderBrush="#FECACA"
+                        BorderThickness="1"
+                        CornerRadius="6"
+                        Padding="12,9"
+                        Margin="0,0,0,16">
+                    <TextBlock x:Name="ErrorText"
+                               Foreground="#B91C1C"
+                               TextWrapping="Wrap"
+                               FontSize="12.5" />
+                </Border>
+
+                <TextBlock Text="Username" Style="{StaticResource FieldLabel}" />
+                <TextBox x:Name="UsernameTextBox"
+                         Margin="0,0,0,14" />
+
+                <TextBlock Text="Password (min. 8 characters)" Style="{StaticResource FieldLabel}" />
+                <PasswordBox x:Name="PasswordBox"
+                             Margin="0,0,0,14" />
+
+                <TextBlock Text="Confirm Password" Style="{StaticResource FieldLabel}" />
+                <PasswordBox x:Name="ConfirmPasswordBox"
+                             Margin="0,0,0,20" />
+
+                <Button x:Name="RegisterButton"
+                        Content="Create Account"
+                        Style="{StaticResource PrimaryButton}"
+                        IsDefault="True"
+                        Click="RegisterButton_Click" />
+
+                <StackPanel Orientation="Horizontal"
+                            HorizontalAlignment="Center"
+                            Margin="0,18,0,0">
+                    <TextBlock Text="Already have an account? "
+                               Foreground="{StaticResource TextMutedBrush}"
+                               VerticalAlignment="Center" />
+                    <Button Content="Back to Sign In"
+                            Style="{StaticResource LinkButton}"
+                            IsCancel="True" />
+                </StackPanel>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>
